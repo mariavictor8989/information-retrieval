@@ -29,7 +29,6 @@ class App(tk.Tk):
         self.jobs = queue.Queue()
         self.busy = False
 
-        # the status bar is packed first so it always stays visible at the bottom
         self.status = tk.StringVar(value="Choose a dataset folder to begin.")
         ttk.Label(self, textvariable=self.status, relief="sunken", anchor="w").pack(
             fill="x", side="bottom")
@@ -40,7 +39,6 @@ class App(tk.Tk):
         self.protocol("WM_DELETE_WINDOW", self._close)
         self.after(100, self._poll)
 
-    # ---------------- layout ----------------
     def _build_top(self):
         box = ttk.LabelFrame(self, text="1. Dataset")
         box.pack(fill="x", padx=8, pady=(8, 4))
@@ -134,7 +132,6 @@ class App(tk.Tk):
             pass
         self.after(100, self._poll)
 
-    # ---------------- actions ----------------
     def _build(self):
         folder = self.folder_var.get().strip()
         if not os.path.isdir(folder):

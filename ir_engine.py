@@ -278,9 +278,7 @@ class IREngine:
         bar = "=" * 70
         return "\n\n".join(f"{bar}\n{title}\n{bar}\n{body}" for title, body in sections)
 
-    # ------------------------------------------------------------------
-    # 4. Query processing
-    # ------------------------------------------------------------------
+
     def _term_search(self, word):
         return {d: list(ps) for d, ps in self.pos_index.get(word, {}).items()}
 
