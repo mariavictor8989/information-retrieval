@@ -209,7 +209,7 @@ class IREngine:
         lines = [f"{'File':<{w}}{'Words':>6}  Text (first 70 chars)"]
         for d, text in self.docs:
             toks = tokenize_text(text)
-            preview = " ".join(text.split())[:70]
+            preview = " ".join(text.split())
             lines.append(f"{d:<{w}}{len(toks):>6}  {preview}")
         lines.append(f"\nN = {self.N} documents, {len(self.terms)} distinct terms"
                      f"  (read with: {self.read_mode})")
